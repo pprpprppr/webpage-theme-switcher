@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Webpage Theme Switcher",
+  "version": "1.0.0",
+  "description": "Dynamically change the visual theme of webpages with presets, live color and slider controls, per-domain rules, and clean CSS toggling.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Webpage Theme Switcher",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "cycle-theme": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Cycle to the next built-in webpage theme preset"
+    },
+    "toggle-theme": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Toggle the webpage theme on or off for the active tab"
+    }
+  }
+}

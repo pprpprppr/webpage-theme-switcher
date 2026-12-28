@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webpage Theme Switcher — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="brand">
+          <img
+            src="../icons/icon48.png"
+            alt=""
+            width="36"
+            height="36"
+            class="brand-icon"
+          />
+          <div>
+            <h1>Webpage Theme Switcher</h1>
+            <p class="subtitle">
+              Manage global defaults, per-domain rules, optional auto-apply permissions, and JSON backups.
+            </p>
+          </div>
+        </div>
+        <span id="storage-badge" class="pill">Loading storage…</span>
+      </header>
+
+      <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <main class="stack">
+        <!-- Global Default Theme -->
+        <section class="card" aria-labelledby="global-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="global-heading">Global default theme</h2>
+              <p class="card-desc">
+                Used for any site without a matching per-domain rule or exclusion.
+              </p>
+            </div>
+            <button type="button" id="reset-global-btn" class="btn btn-secondary">
+              Reset global
+            </button>
+          </div>
+          <div class="global-row">
+            <label for="global-preset-select" class="sr-only">Global preset</label>
+            <select id="global-preset-select" class="input select"></select>
+            <div id="global-preview" class="preview-chip" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Optional Auto-Apply Host Permission -->
+        <section class="card" aria-labelledby="auto-apply-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="auto-apply-heading">Auto-apply on page load</h2>
+              <p class="card-desc">
+                By default this extension only requests <code>storage</code>,
+                <code>activeTab</code>, and <code>scripting</code> (no broad
+                <code>&lt;all_urls&gt;</code> permission). Grant optional HTTP/HTTPS site access to automatically apply saved rules when navigating or reloading tabs.
+              </p>
+            </div>
+            <span id="auto-apply-status" class="pill">Active-tab only</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" id="auto-apply-btn" class="btn btn-primary">
+              Enable auto-apply
+            </button>
+          </div>
+        </section>
+
+        <!-- Saved Per-Domain Rules -->
+        <section class="card" aria-labelledby="domains-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="domains-heading">Per-domain rules</h2>
+              <p class="card-desc">
+                Add exact domains (<code>example.com</code>) or wildcard subdomains
+                (<code>*.example.com</code>). Exclusions always override the global theme.
+              </p>
+            </div>
+            <span id="rule-count-pill" class="pill">0 rules</span>
+          </div>
+
+          <form id="add-rule-form" class="add-form" novalidate>
+            <div class="form-field grow">
+              <label for="domain-input" class="field-label">Domain or wildcard</label>
+              <input
+                type="text"
+                id="domain-input"
+                class="input"
+                placeholder="e.g. wikipedia.org or *.docs.example.com"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="form-field">
+              <label for="domain-preset-select" class="field-label">Theme / action</label>
+              <select id="domain-preset-select" class="input select"></select>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              Save rule
+            </button>
+          </form>
+          <p id="domain-form-error" class="field-error" role="alert" hidden></p>
+
+          <div class="toolbar">
+            <label for="filter-input" class="sr-only">Filter domain rules</label>
+            <input
+              type="search"
+              id="filter-input"
+              class="input search-input"
+              placeholder="Filter saved domains…"
+            />
+            <button
+              type="button"
+              id="clear-overrides-btn"
+              class="btn btn-danger-outline"
+            >
+              Clear all overrides
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rules-table">
+              <thead>
+                <tr>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Rule</th>
+                  <th scope="col">Details</th>
+                  <th scope="col" class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rules-tbody"></tbody>
+            </table>
+            <p id="empty-rules" class="empty-state">
+              No per-domain overrides saved yet. Use the form above or click the toolbar icon on any website.
+            </p>
+          </div>
+        </section>
+
+        <!-- Import / Export -->
+        <section class="card" aria-labelledby="backup-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="backup-heading">Export &amp; import JSON presets</h2>
+              <p class="card-desc">
+                Back up your global theme and per-domain rules, or import a validated JSON configuration file.
+              </p>
+            </div>
+          </div>
+
+          <div class="backup-grid">
+            <div class="backup-box">
+              <h3>Export configuration</h3>
+              <p class="small-muted">
+                Downloads a versioned JSON snapshot of all current rules.
+              </p>
+              <button type="button" id="export-btn" class="btn btn-secondary">
+                Export JSON file
+              </button>
+            </div>
+
+            <div class="backup-box">
+              <h3>Import configuration</h3>
+              <div class="import-controls">
+                <label class="inline-label" for="import-mode">
+                  Mode
+                  <select id="import-mode" class="input select-sm">
+                    <option value="merge">Merge with existing</option>
+                    <option value="replace">Replace all settings</option>
+                  </select>
+                </label>
+                <label class="btn btn-secondary file-label" for="import-file">
+                  Choose JSON file…
+                  <input
+                    type="file"
+                    id="import-file"
+                    accept=".json,application/json"
+                    class="sr-only"
+                  />
+                </label>
+              </div>
+              <p id="import-feedback" class="import-feedback" role="status" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reset Everything -->
+        <section class="card danger-card" aria-labelledby="danger-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="danger-heading">Reset all extension data</h2>
+              <p class="card-desc">
+                Resets the global preset back to Default and removes every saved per-domain rule and exclusion.
+              </p>
+            </div>
+            <button type="button" id="reset-all-btn" class="btn btn-danger">
+              Reset everything
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../themes/presets.js"></script>
+    <script src="../themes/css-generator.js"></script>
+    <script src="../themes/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

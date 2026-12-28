@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webpage Theme Switcher</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <img
+            src="../icons/icon32.png"
+            alt=""
+            width="24"
+            height="24"
+            class="brand-icon"
+          />
+          <div class="brand-text">
+            <h1 class="title">Theme Switcher</h1>
+            <p class="hostname" id="hostname-display" title="Active site">Loading…</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="open-options-icon"
+          class="icon-btn"
+          aria-label="Open options page"
+          title="Open options"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div
+        id="restricted-banner"
+        class="banner"
+        role="note"
+        hidden
+      >
+        This browser page cannot be modified by extensions. You can still configure your global default theme below.
+      </div>
+
+      <section class="scope-card" aria-label="Rule scope">
+        <div class="scope-row">
+          <div class="segmented" role="tablist" aria-label="Edit scope">
+            <button
+              type="button"
+              id="scope-site"
+              class="seg-btn"
+              role="tab"
+              aria-selected="true"
+            >
+              This site
+            </button>
+            <button
+              type="button"
+              id="scope-global"
+              class="seg-btn"
+              role="tab"
+              aria-selected="false"
+            >
+              Global
+            </button>
+          </div>
+          <span id="rule-state-badge" class="state-badge">Global</span>
+        </div>
+
+        <label class="toggle-row" id="exclude-row" for="exclude-toggle">
+          <span class="toggle-label">Exclude current site</span>
+          <input
+            type="checkbox"
+            id="exclude-toggle"
+            class="switch-input"
+            role="switch"
+          />
+          <span class="switch-track" aria-hidden="true">
+            <span class="switch-thumb"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="section" aria-labelledby="presets-heading">
+        <div class="section-head">
+          <h2 id="presets-heading" class="section-title">Presets</h2>
+          <span id="contrast-badge" class="contrast-badge" title="Background vs text WCAG contrast ratio">—</span>
+        </div>
+        <div
+          id="preset-grid"
+          class="preset-grid"
+          role="radiogroup"
+          aria-labelledby="presets-heading"
+        ></div>
+      </section>
+
+      <section class="section controls-card" aria-labelledby="customize-heading">
+        <h2 id="customize-heading" class="section-title">Customize</h2>
+
+        <div class="color-grid">
+          <label class="color-field" for="bg-tint">
+            <span class="field-label">Background</span>
+            <span class="color-control">
+              <input type="color" id="bg-tint" />
+              <span class="hex-value" id="bg-tint-hex">#ffffff</span>
+            </span>
+          </label>
+          <label class="color-field" for="text-color">
+            <span class="field-label">Text</span>
+            <span class="color-control">
+              <input type="color" id="text-color" />
+              <span class="hex-value" id="text-color-hex">#1f2937</span>
+            </span>
+          </label>
+          <label class="color-field" for="accent-color">
+            <span class="field-label">Accent</span>
+            <span class="color-control">
+              <input type="color" id="accent-color" />
+              <span class="hex-value" id="accent-color-hex">#2563eb</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="slider-list">
+          <div class="slider-row">
+            <label for="contrast-slider" class="field-label">Contrast</label>
+            <input
+              type="range"
+              id="contrast-slider"
+              min="50"
+              max="180"
+              step="1"
+              value="100"
+            />
+            <output for="contrast-slider" id="contrast-value" class="slider-val">100%</output>
+          </div>
+          <div class="slider-row">
+            <label for="brightness-slider" class="field-label">Brightness</label>
+            <input
+              type="range"
+              id="brightness-slider"
+              min="50"
+              max="150"
+              step="1"
+              value="100"
+            />
+            <output for="brightness-slider" id="brightness-value" class="slider-val">100%</output>
+          </div>
+          <div class="slider-row">
+            <label for="sepia-slider" class="field-label">Sepia</label>
+            <input
+              type="range"
+              id="sepia-slider"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+            />
+            <output for="sepia-slider" id="sepia-value" class="slider-val">0%</output>
+          </div>
+        </div>
+
+        <div class="font-row">
+          <label for="font-select" class="field-label">Font family</label>
+          <select id="font-select" class="select-input"></select>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-actions">
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            Reset
+          </button>
+          <button type="button" id="options-btn" class="btn btn-link">
+            Options &amp; rules →
+          </button>
+        </div>
+        <div class="footer-meta">
+          <span class="shortcut-hint">Alt+Shift+T cycle · Alt+Shift+D toggle</span>
+          <span id="status-msg" class="status-msg" role="status" aria-live="polite"></span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="../themes/presets.js"></script>
+    <script src="../themes/css-generator.js"></script>
+    <script src="../themes/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
